@@ -1,0 +1,67 @@
+{% extends "index.html" %}
+{% block title %}Contact Us - Tractent{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background-color: #fff7ed;
+}
+
+.contact-card {
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-top: 5px solid #f97316;
+}
+
+.btn-orange {
+    background: #f97316;
+    color: white;
+    border: none;
+}
+
+.btn-orange:hover {
+    background: #ea580c;
+}
+</style>
+
+<div class="container mt-5 mb-5">
+    <div class="contact-card">
+        <h2 class="mb-4 text-center" style="color:#f97316;">Contact Tractent 🚜</h2>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Your Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Message</label>
+                <textarea name="message" rows="5" class="form-control" required></textarea>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-orange px-4">
+                    Send Message
+                </button>
+            </div>
+        </form>
+
+        <hr class="mt-4">
+
+        <div class="text-center">
+            <p><strong>Email:</strong> support@tractent.com</p>
+            <p><strong>Phone:</strong> +91 98765 43210</p>
+            <p><strong>Location:</strong> Smart Agriculture Hub, India</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

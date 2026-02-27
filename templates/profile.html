@@ -1,0 +1,212 @@
+{% extends "index.html" %}
+
+{% block title %}My Booking History{% endblock %}
+
+{% block content %}
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #ff8c00, #ff6600);
+            padding: 30px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .container {
+            width: 85%;
+            margin: -40px auto 40px auto;
+            display: flex;
+            gap: 25px;
+        }
+
+        .left-panel {
+            width: 30%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .left-panel img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid orange;
+        }
+
+        .left-panel h2 {
+            margin: 15px 0 5px;
+        }
+
+        .info {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .info p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .right-panel {
+            width: 70%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #ff6600;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .stat-box {
+            flex: 1;
+            padding: 15px;
+        }
+
+        .stat-box h4 {
+            margin: 5px 0;
+            color: #ff6600;
+            font-size: 22px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 18px;
+            background-color: orange;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: darkorange;
+        }
+
+        .recent-bookings table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .recent-bookings th, 
+        .recent-bookings td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .recent-bookings th {
+            background-color: orange;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    Welcome, {{ user.username }}
+</div>
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+    <div class="left-panel">
+        {% if profile and profile.photo %}
+        <img src="{{ url_for('static', filename='profile_photos/' + profile.profile_photo) }}" alt="Profile Photo">
+        {% else  %}
+        <img src="{{ url_for('static', filename='profile_photos/default.png') }}" alt="Profile Photo">
+        {% endif %}
+        <h2>{{ user.username }}</h2>
+
+        <div class="info">
+            <p><strong>Address:</strong> {{ profile.address if profile else 'Not added' }}</p>
+            <p><strong>Contact:</strong> {{ profile.contact_number if profile else 'Not added' }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+        </div>
+
+        <a href="{{ url_for('history_bhai') }}" class="btn">View Booking History</a>
+        <br>
+        <a href="{{ url_for('edit_profile') }}" class="btn">Edit Profile</a>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+        <!-- Stats Card -->
+        <div class="card">
+            <h3>Your Activity</h3>
+            <div class="stats">
+                <div class="stat-box">
+                    <h4>{{ total_bookings }}</h4>
+                    <p>Total Bookings</p>
+                </div>
+                <div class="stat-box">
+                    <h4>{{ active_bookings }}</h4>
+                    <p>Active</p>
+                </div>
+                <div class="stat-box">
+                    <h4>{{ completed_bookings }}</h4>
+                    <p>Completed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Bookings -->
+        <div class="card recent-bookings">
+            <h3>Recent Bookings</h3>
+
+            {% if bookings %}
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Tractor</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for booking in bookings[:5] %}
+                <tr>
+                    <td>{{ booking.id }}</td>
+                    <td>{{ booking.tractor_id }}</td>
+                    <td>{{ booking.date }}</td>
+                    <td>{{ booking.status }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+                <p>No recent bookings found.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

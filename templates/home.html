@@ -1,0 +1,66 @@
+{% extends "index.html" %}
+
+{% block title %}Home - Tractent{% endblock %}
+
+{% block content %}
+
+<div class="hero-section">
+    <div class="overlay">
+        <h1>Welcome to Tractent</h1>
+        <p>Powering the Future of Smart Agriculture</p>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        transition: background-image 1s ease-in-out;
+    }
+
+    .overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+    }
+</style>
+
+<script>
+    window.onload = function () {
+
+        const bgImages = [
+            "{{ url_for('static', filename='5e76417bd30b4a51b87f4be96ba1faeb.jpg') }}",
+            "{{ url_for('static', filename='16d0ac4d2cf05e211cdcdb8c797adcb0.jpg') }}",
+            "{{ url_for('static', filename='28d86106e5c6b93f83625e5e4a2ed420.jpg') }}",
+            "{{ url_for('static', filename='718fbcbad805ba4f5f8808de861b754e.jpg') }}",
+            "{{ url_for('static', filename='92352f5f954b9643e3cbeba2695b7fcf.jpg') }}",
+            "{{ url_for('static', filename='c68d7afad8fdb220d715c012eeea7b4f.jpg') }}"
+        ];
+
+        let bgIndex = 0;
+        const hero = document.querySelector(".hero-section");
+
+        function changeBackground() {
+            hero.style.backgroundImage = `url(${bgImages[bgIndex]})`;
+            bgIndex = (bgIndex + 1) % bgImages.length;
+        }
+
+        changeBackground();
+        setInterval(changeBackground, 2000);
+    }
+</script>
+
+{% endblock %}

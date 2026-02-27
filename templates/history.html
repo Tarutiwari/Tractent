@@ -1,0 +1,79 @@
+{% extends "index.html" %}
+
+{% block title %}My Booking History{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background: #fff7ed;
+    }
+
+    h2 {
+        color: #c2410c;
+        margin-bottom: 25px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    th {
+        background: #f97316;
+        color: white;
+        padding: 12px;
+        text-align: left;
+    }
+
+    td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+    }
+
+    tr:hover {
+        background-color: #fff1e6;
+    }
+
+    .empty {
+        text-align: center;
+        margin-top: 40px;
+        font-size: 18px;
+        color: #9a3412;
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📜 My Booking History</h2>
+    <a href="{{ url_for('tractor_view') }}" class="btn text-white" style="background:#f97316;">← Back to Marketplace</a>
+</div>
+
+{% if bookings %}
+<table>
+    <tr>
+        <th>Booking ID</th>
+        <th>Tractor ID</th>
+        <th>Delivery Location</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.booking_id }}</td>
+        <td>{{ booking.tractor_id }}</td>
+        <td>{{ booking.delivery_location }}</td>
+        <td>{{ booking.start_date }}</td>
+        <td>{{ booking.end_date }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<div class="empty">
+    You haven't booked any tractors yet.
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,99 @@
+{% extends "index.html" %}
+{% block title %}Our Services - Tractent{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background-color: #fff7ed;
+}
+
+.service-card {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    border-top: 4px solid #f97316;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+}
+
+.service-title {
+    color: #f97316;
+}
+</style>
+
+<div class="container mt-5 mb-5">
+    <h2 class="text-center mb-5" style="color:#f97316;">
+        Our Services 🚜
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <h4 class="service-title">Tractor Rentals</h4>
+                <p>
+                    Book verified tractors near your location at competitive hourly rates.
+                    Flexible scheduling and secure booking system.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <h4 class="service-title">List Your Tractor</h4>
+                <p>
+                    Own a tractor? Earn income by listing it on Tractent.
+                    Manage availability, pricing, and bookings easily.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <h4 class="service-title">Smart Booking System</h4>
+                <p>
+                    Secure booking with date validation, availability tracking,
+                    and booking history management.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <h4 class="service-title">Farmer Support</h4>
+                <p>
+                    Dedicated support for agricultural needs and
+                    assistance with machinery selection.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <h4 class="service-title">Secure User Accounts</h4>
+                <p>
+                    Password hashing, session protection,
+                    and safe authentication built into the system.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="service-card">
+                <h4 class="service-title">Future Expansion</h4>
+                <p>
+                    Upcoming AI-based crop advisory and equipment
+                    recommendation systems.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

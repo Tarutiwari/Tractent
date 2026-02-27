@@ -1,0 +1,264 @@
+{% extends "index.html" %}
+
+{% block title %}post-Tractent{% endblock %}
+
+{% block content %}
+
+<!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #cde8c4;
+    }
+    market-header {
+    background: linear-gradient(135deg, #ff7a18, #ffb347);
+    padding: 22px 40px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+.market-title {
+    font-size: 32px;  
+    margin: 0;
+}
+
+.market-header h2 {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.profile-link {
+    font-size: 25px;   
+    font-weight: 600;
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.profile-link:hover {
+    color: #ff8c00;
+}
+
+.profile-link i {
+    font-size: 28px;
+}
+
+.market-header a {
+    color: black;
+    text-decoration: none;
+    margin-left: 18px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    background: rgba(255,255,255,0.15);
+}
+
+.market-header a:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+    .container {
+        padding: 30px 50px;
+    }
+
+    .search-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .search-bar input {
+        padding: 10px 15px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .search-bar button {
+        padding: 10px 18px;
+        border: none;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #fb923c, #f97316);
+        color: white;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
+
+    .search-bar button:hover {
+        transform: scale(1.05);
+    }
+
+    .tractor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+
+    .tractor-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        transition: 0.3s ease;
+    }
+
+    .tractor-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .tractor-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .tractor-info {
+        padding: 15px;
+    }
+
+    .tractor-info h3 {
+        margin: 0 0 10px 0;
+        color: #bc8505;
+    }
+
+    .tractor-info p {
+        margin: 6px 0;
+        font-size: 14px;
+    }
+
+    .book-btn {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 8px 14px;
+        background: #f97316;
+        color: white;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .book-btn:hover {
+        background: #ea580c;
+    }
+
+    .book-btn.disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        color: #666;
+    }
+
+    .empty-msg {
+        text-align: center;
+        margin-top: 50px;
+        font-size: 18px;
+        color: #9a3412;
+    }
+    .floating-add-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #28a745, #ff8c00);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border-radius: 18px;   /* curved square */
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.floating-add-btn:hover {
+    transform: scale(1.1);
+}
+</style>
+
+<div class="market-header">
+
+    <div class="header-left">
+        <h2 class="market-title">🚜 Tractent Marketplace</h2>
+    </div>
+
+    {% if session.get('user_email') %}
+    <div class="header-right">
+        <a href="{{ url_for('profile_page') }}" class="profile-link">
+            <i class="fas fa-user-circle"></i>
+            My Profile
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+
+
+<form method="POST" action="{{ url_for('tractor_view') }}" class="search-bar">
+    <input type="text" name="location" placeholder="📍 Location">
+    <input type="text" name="model" placeholder="🚜 Model">
+    <input type="number" name="min_price" placeholder="Min ₹">
+    <input type="number" name="max_price" placeholder="Max ₹">
+
+    <button type="submit">
+        <i class="fas fa-search"></i> Search
+    </button>
+
+    <a href="{{ url_for('tractor_view') }}" class="book-btn"
+        style="background:#fed7aa; color:#9a3412; margin-top:0; padding:10px 18px;">
+        <i class="fas fa-sync-alt"></i>
+    </a>
+</form>
+
+{% if tractors %}
+<div class="tractor-grid">
+    {% for tractor in tractors %}
+    <div class="tractor-card">
+        {% if tractor.photo %}
+        <img src="{{ url_for('static', filename='uploads/' + tractor.photo) }}">
+        {% else %}
+        <img src="https://via.placeholder.com/400x200?text=No+Image">
+        {% endif %}
+
+        <div class="tractor-info">
+            <h3>{{ tractor.tractor_model }}</h3>
+            <p><strong>Owner:</strong> {{ tractor.email }}</p>
+            <p><strong>Location:</strong> {{ tractor.location }}</p>
+            <p><strong>Price:</strong> ₹{{ tractor.price }}/day</p>
+
+            {% if tractor.available %}
+            <a href="{{ url_for('book_tractor', tractor_id=tractor.tractor_id) }}" class="book-btn">
+                Book Now
+            </a>
+            {% else %}
+            <span class="book-btn disabled">
+                Booked
+            </span>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-msg">
+    No tractors found for the selected filters.
+</div>
+{% endif %}
+
+<a href="{{ url_for('add_tractor') }}" class="floating-add-btn">
+    <i class="fas fa-plus"></i>
+</a>
+{% endblock %}

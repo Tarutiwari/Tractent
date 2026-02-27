@@ -1,0 +1,16 @@
+{% extends "index.html" %}
+
+{% block title %}Agri Suggestion{% endblock %}
+
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="card shadow-lg p-5" style="border-top: 5px solid #10b981; max-width: 700px; margin: auto;">
+        <h2 style="color:#10b981;">🌱 Agri Suggestions</h2>
+        <p class="mt-4 text-muted">Get smart recommendations based on crops, soil types, and season coming soon.</p>
+        <img src="https://via.placeholder.com/600x300?text=Agri+AI+Assistant" class="img-fluid rounded mt-3"
+            alt="Agri Assistant">
+
+        <a href="{{ url_for('tractor_view') }}" class="btn btn-outline-success mt-4 px-4 py-2">Return to Marketplace</a>
+    </div>
+</div>
+{% endblock %}

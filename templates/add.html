@@ -1,0 +1,64 @@
+{% extends "index.html" %}
+
+{% block title %}Add Tractor - Tractent{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4" style="border-top: 5px solid #ff7a00;">
+        <h2 class="text-center mb-4" style="color:#ff7a00;">Add Your Tractor 🚜</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            
+            <div class="mb-3">
+                <label class="form-label">Tractor Name</label>
+                <input type="text" name="name" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Model</label>
+                <input type="text" name="model" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price Per Day (₹)</label>
+                <input type="number" name="price" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Location</label>
+                <input type="text" name="location" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Upload Image</label>
+                <input type="file" name="image" class="form-control">
+            </div>
+
+            <div class="text-center">
+                <button type="submit" 
+                        class="btn text-white px-4"
+                        style="background-color:#ff7a00;">
+                    Add Tractor
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+.card {
+    border-radius: 15px;
+}
+
+.form-control:focus {
+    border-color: #ff7a00;
+    box-shadow: 0 0 5px rgba(255,122,0,0.4);
+}
+
+.btn:hover {
+    background-color: #e66900 !important;
+}
+</style>
+
+{% endblock %}
